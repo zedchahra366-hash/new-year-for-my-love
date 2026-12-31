@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -23,12 +22,18 @@ button{border:0;border-radius:999px;background:linear-gradient(135deg,#d97898,#b
 button:focus-visible{outline:3px solid #74324e;outline-offset:4px}
 .small{font:12px Arial,sans-serif;color:#a47787;margin-top:18px}
 #letter{display:none;text-align:left;line-height:1.85;font-size:16px}
-#letter h2{text-align:center;font-size:32px;font-weight:normal;color:#a84e70;margin:0 0 22px}
+#letter h2,#reasons h2,#timeline h2{text-align:center;font-size:32px;font-weight:normal;color:#a84e70;margin:0 0 22px}
 #letter p{margin:0 0 17px}
-#letter .sign{text-align:right;font-style:italic;color:#a84e70;font-size:19px;margin-top:26px}
+#letter .sign,.sign{text-align:right;font-style:italic;color:#a84e70;font-size:19px;margin-top:26px}
 .controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
 .secondary{background:#fff;border:1px solid #e7b4c5;color:#9b4b68;box-shadow:none}
 .foot{font:11px Arial,sans-serif;color:#b18394;margin-top:26px;text-align:center}
+.music-player{display:none;margin:18px auto 0;width:min(100%,420px);aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px #a94d6c22}
+.music-player iframe{width:100%;height:100%;border:0}
+#reasons,#timeline{display:none;line-height:1.9;font-size:17px}
+#reasons p{margin:0 0 12px;text-align:left}
+.days{font-size:clamp(48px,13vw,76px);color:#b9577a;margin:22px 0 4px;font-weight:normal}
+.love{font-size:clamp(58px,16vw,100px);color:#d96d91;line-height:1}
 @media(prefers-reduced-motion:reduce){.sparkle{animation:none}}
 </style>
 </head>
@@ -36,16 +41,13 @@ button:focus-visible{outline:3px solid #74324e;outline-offset:4px}
 <div class="sparkle s1">♡</div><div class="sparkle s2">✧</div><div class="sparkle s3">♡</div><div class="sparkle s4">✦</div>
 <main>
 <section class="panel" id="welcome">
-<div class="eyebrow">a tiny new year's surprise</div>
-<div class="envelope">💌</div>
-<h1>Hey youuu ♡</h1>
-<p class="sub">I made a little something for you.<br>Come open it, babyyyy.</p>
-<button id="open">Open me ♡</button>
-<div class="small">made with love, by your princess</div>
+<div class="eyebrow">a tiny new year's surprise</div><div class="envelope">💌</div>
+<h1>Hey youuu ♡</h1><p class="sub">I made a little something for you.<br>Come open it, babyyyy.</p>
+<button id="open">Open me ♡</button><div class="small">made with love, by your princess</div>
 </section>
+
 <section class="panel" id="letter">
-<div class="eyebrow">just for you · 2027</div>
-<h2>Happy New Year, my love ♡</h2>
+<div class="eyebrow">just for you · 2027</div><h2>Happy New Year, my love ♡</h2>
 <p><strong>HAPPY NEW YEAR BABYYYYY!! 🥹💓</strong></p>
 <p>It's 2027 already, and somehow I get to start another year with you. I wish I could be next to you right now, hug you, kiss your face a million times and bite you in person, but unfortunately I can't do that now. But I will one day 🌚✨️</p>
 <p>I just want you to know how happy I am that I have you in my life. We've had so many moments together, so many conversations, silly jokes, random stories, difficult days and little things that might seem unimportant but mean so much to me 💗</p>
@@ -56,20 +58,15 @@ button:focus-visible{outline:3px solid #74324e;outline-offset:4px}
 <p>Thank you for being my favourite human, my best friend and the best husband ever.</p>
 <p>I love youuu sooo much, my sweet boy 💗 Here's to another year of us, and hopefully many more after that 💕</p>
 <p class="sign">Forever ur princess ♡</p>
-<div class="controls">
-<button id="music" class="secondary">♫ Play a little tune</button>
-<button id="back" class="secondary">Read it again ♡</button>
-</div>
+<div class="controls"><button id="music" class="secondary">♫ Play Mrs Magic (soft piano)</button><button id="back" class="secondary">Read it again ♡</button></div>
+<div id="musicPlayer" class="music-player" aria-label="Mrs Magic soft piano version"></div>
 <div class="foot">P.S. you're still very much mine 🌚</div>
-<div class="controls">
-<button id="reasonsBtn" class="secondary">A few reasons I love u ♡</button>
-<button id="daysBtn" class="secondary">Our little timeline ✨</button>
-</div>
+<div class="controls"><button id="reasonsBtn" class="secondary">A few reasons I love u ♡</button><button id="daysBtn" class="secondary">Our little timeline ✨</button></div>
 </section>
-<section class="panel" id="reasons" style="display:none">
-<div class="eyebrow">little things, big love</div>
-<h2>A few reasons I love u ♡</h2>
-<div id="reasonList" style="text-align:left;line-height:1.9;font-size:17px">
+
+<section class="panel" id="reasons">
+<div class="eyebrow">little things, big love</div><h2>A few reasons I love u ♡</h2>
+<div style="text-align:left;line-height:1.9;font-size:17px">
 <p>♡ The way u make me smile even when I'm having a bad day.</p>
 <p>♡ Your smile. Boo, seriously, smile moore. I love ittt 🥹</p>
 <p>♡ The way I can be silly and completely myself with u.</p>
@@ -82,44 +79,47 @@ button:focus-visible{outline:3px solid #74324e;outline-offset:4px}
 <p class="sign">and a million more reasons... ♡</p>
 <div class="controls"><button id="toDays" class="secondary">See our little timeline ✨</button><button class="secondary home">Back to the letter</button></div>
 </section>
-<section class="panel" id="timeline" style="display:none">
-<div class="eyebrow">our story · counting every day</div>
-<h2>Us, since 6th March 2026 ♡</h2>
-<div style="font-size:clamp(48px,13vw,76px);color:#b9577a;margin:22px 0 4px;font-weight:normal">300</div>
-<div style="font:12px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#a47787">days together</div>
-<p class="sub" style="margin-top:24px">And if u ask me how much I love u...</p>
-<div style="font-size:clamp(58px,16vw,100px);color:#d96d91;line-height:1">∞</div>
+
+<section class="panel" id="timeline">
+<div class="eyebrow">our story · counting every day</div><h2>Us, since 6th March 2026 ♡</h2>
+<div class="days" id="daysCount">300</div><div style="font:12px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#a47787">days together</div>
+<p class="sub" style="margin-top:24px">The distance between our hearts is 9. ♡</p>
+<p class="sub">And if u ask me how much I love u...</p>
+<div class="love">∞</div>
 <p class="sub">More than I could ever fit into a little webpage. And then some. 💗</p>
 <p>From 6 March 2026, and counting... Here's to every day we've had and all the days still waiting for us.</p>
 <div class="controls"><button class="secondary home">Back to the letter ♡</button></div>
 </section>
 </main>
 <script>
-const welcome=document.getElementById('welcome'), letter=document.getElementById('letter');
-document.getElementById('open').addEventListener('click',()=>{welcome.style.display='none';letter.style.display='block';window.scrollTo({top:0,behavior:'smooth'});});
-document.getElementById('back').addEventListener('click',()=>{letter.style.display='none';welcome.style.display='block';window.scrollTo({top:0,behavior:'smooth'});});
-const reasons=document.getElementById('reasons'), timeline=document.getElementById('timeline');
+const welcome=document.getElementById('welcome'),letter=document.getElementById('letter');
+const reasons=document.getElementById('reasons'),timeline=document.getElementById('timeline');
 function showSection(section){[welcome,letter,reasons,timeline].forEach(s=>s.style.display='none');section.style.display='block';window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('open').addEventListener('click',()=>showSection(letter));
+document.getElementById('back').addEventListener('click',()=>showSection(welcome));
 document.getElementById('reasonsBtn').addEventListener('click',()=>showSection(reasons));
 document.getElementById('daysBtn').addEventListener('click',()=>showSection(timeline));
 document.getElementById('toDays').addEventListener('click',()=>showSection(timeline));
 document.querySelectorAll('.home').forEach(b=>b.addEventListener('click',()=>showSection(letter)));
-let ctx,osc1,osc2,gain,timer=null,playing=false;
-const musicButton=document.getElementById('music');
-function startTune(){
- const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
- ctx=ctx||new AC();ctx.resume();
- gain=ctx.createGain();gain.gain.value=0.018;gain.connect(ctx.destination);
- osc1=ctx.createOscillator();osc2=ctx.createOscillator();
- osc1.type='sine';osc2.type='sine';osc1.frequency.value=261.63;osc2.frequency.value=329.63;
- const g1=ctx.createGain(),g2=ctx.createGain();g1.gain.value=.55;g2.gain.value=.28;
- osc1.connect(g1);osc2.connect(g2);g1.connect(gain);g2.connect(gain);osc1.start();osc2.start();
- const notes=[261.63,293.66,329.63,392,329.63,293.66,261.63,220];
- let i=0;timer=setInterval(()=>{if(!ctx)return;const now=ctx.currentTime;osc1.frequency.setTargetAtTime(notes[i%notes.length],now,.35);osc2.frequency.setTargetAtTime(notes[(i+2)%notes.length],now,.35);i++;},850);
- playing=true;musicButton.textContent='♫ Pause the tune';
+
+const musicButton=document.getElementById('music'),musicPlayer=document.getElementById('musicPlayer');
+let musicPlaying=false;
+musicButton.addEventListener('click',()=>{
+ if(!musicPlaying){
+  musicPlayer.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/GObYWJVLyxg?autoplay=1&playsinline=1&rel=0" title="Mrs Magic (Piano Version) by Clavier" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  musicPlayer.style.display='block';musicButton.textContent='♫ Pause Mrs Magic';musicPlaying=true;
+ }else{
+  musicPlayer.innerHTML='';musicPlayer.style.display='none';musicButton.textContent='♫ Play Mrs Magic (soft piano)';musicPlaying=false;
+ }
+});
+const daysCount=document.getElementById('daysCount');
+function updateDaysTogether(){
+ const today=new Date(),startDate=new Date(2026,2,6);
+ const todayUTC=Date.UTC(today.getFullYear(),today.getMonth(),today.getDate());
+ const startUTC=Date.UTC(startDate.getFullYear(),startDate.getMonth(),startDate.getDate());
+ daysCount.textContent=Math.floor((todayUTC-startUTC)/86400000);
 }
-function stopTune(){if(timer)clearInterval(timer);if(ctx){ctx.suspend();}playing=false;musicButton.textContent='♫ Play a little tune';}
-musicButton.addEventListener('click',()=>{if(!playing)startTune();else stopTune();});
+updateDaysTogether();
 </script>
 </body>
 </html>
